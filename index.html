@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Veteran Freedom Relocation — Your Mission After the Mission</title>
+<style>
+  :root {
+    --navy:  #0E2A47;
+    --gun:   #3C4652;
+    --ivory: #F2E8D8;
+    --red:   #8B1E2D;
+    --steel: #B7BDC7;
+    --gold:  #C8A843;
+    --white: #FFFFFF;
+    --dark:  #060f18;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Georgia', serif; background: var(--navy); color: var(--ivory); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(6,15,24,0.97);
+    border-bottom: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 32px; height: 64px;
+  }
+  .nav-logo {
+    font-family: Arial, sans-serif; font-weight: 900; font-size: 24px;
+    letter-spacing: 4px; color: var(--gold); text-decoration: none; line-height: 1;
+  }
+  .nav-logo span {
+    color: var(--steel); font-size: 10px; letter-spacing: 2px;
+    font-weight: 400; display: block; margin-top: 2px;
+  }
+  .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-family: Arial, sans-serif; font-size: 12px; font-weight: bold;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--steel);
+    text-decoration: none; transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta { background: var(--red) !important; color: var(--white) !important; padding: 10px 20px !important; border-radius: 2px; }
+  .nav-cta:hover { background: #a02535 !important; }
+  .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+  .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--gold); margin: 5px 0; }
+  @media(max-width: 820px) {
+    .nav-toggle { display: block; }
+    .nav-links {
+      display: none; position: absolute; top: 64px; left: 0; right: 0;
+      background: rgba(6,15,24,0.98); flex-direction: column;
+      padding: 24px 32px; gap: 20px; border-bottom: 2px solid var(--gold);
+    }
+    .nav-links.open { display: flex; }
+  }
+  section { scroll-margin-top: 64px; }
+
+  /* HERO */
+  .hero {
+    position: relative; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; overflow: hidden; padding: 120px 24px 80px;
+  }
+  .hero-bg { position: absolute; inset: 0; background: url('vfr-banner.jpg') center/cover no-repeat; }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(6,15,24,0.72) 0%, rgba(14,42,71,0.82) 55%, rgba(6,15,24,0.96) 100%);
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 820px; }
+  .hero-badge {
+    display: inline-block; background: var(--red); color: var(--white);
+    font-family: Arial, sans-serif; font-size: 10px; font-weight: bold;
+    letter-spacing: 3px; padding: 6px 20px; margin-bottom: 28px; text-transform: uppercase;
+  }
+  .hero h1 { font-size: clamp(38px,6vw,70px); color: var(--white); line-height: 1.1; margin-bottom: 16px; letter-spacing: 1px; }
+  .hero h1 em { color: var(--gold); font-style: normal; }
+  .hero-divider { width: 80px; height: 2px; background: var(--gold); margin: 0 auto 24px; }
+  .hero-subhead {
+    font-family: Arial, sans-serif; font-size: clamp(15px,2vw,19px);
+    color: var(--ivory); opacity: .92; line-height: 1.7;
+    max-width: 640px; margin: 0 auto 20px;
+  }
+  .hero-tagline {
+    font-family: Arial, sans-serif; font-size: 13px; letter-spacing: 5px;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 44px;
+  }
+  .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--red); color: var(--white); font-family: Arial, sans-serif;
+    font-size: 14px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase;
+    padding: 16px 32px; border: none; border-radius: 2px; cursor: pointer;
+    text-decoration: none; display: inline-block; transition: background .2s, transform .1s;
+  }
+  .btn-primary:hover { background: #a02535; transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--white); font-family: Arial, sans-serif;
+    font-size: 14px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase;
+    padding: 16px 32px; border: 2px solid var(--gold); border-radius: 2px;
+    cursor: pointer; text-decoration: none; display: inline-block;
+    transition: background .2s, color .2s, transform .1s;
+  }
+  .btn-outline:hover { background: var(--gold); color: var(--navy); transform: translateY(-2px); }
+
+  /* ABOUT */
+  #about { background: var(--ivory); color: var(--navy); padding: 100px 24px; }
+  .about-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 360px; gap: 80px; align-items: center;
+  }
+  @media(max-width: 900px) {
+    .about-inner { grid-template-columns: 1fr; gap: 48px; }
+    .about-img-wrap { order: -1; text-align: center; }
+  }
+  .section-eyebrow {
+    font-family: Arial, sans-serif; font-size: 10px; font-weight: bold;
+    letter-spacing: 4px; text-transform: uppercase; color: var(--red);
+    margin-bottom: 14px; display: block;
+  }
+  #about .section-eyebrow { color: var(--red); }
+  #about h2 { font-size: clamp(26px,4vw,42px); color: var(--navy); line-height: 1.2; margin-bottom: 24px; }
+  .about-bio { font-size: 17px; line-height: 1.85; color: var(--gun); margin-bottom: 44px; }
+  .credentials { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media(max-width: 500px) { .credentials { grid-template-columns: 1fr; } }
+  .cred-item {
+    display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px;
+    border: 1px solid rgba(14,42,71,0.14); border-radius: 4px; background: rgba(14,42,71,0.04);
+  }
+  .cred-icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+  .cred-text strong {
+    display: block; font-family: Arial, sans-serif; font-size: 12px;
+    font-weight: bold; letter-spacing: 1px; color: var(--navy); margin-bottom: 3px;
+  }
+  .cred-text span { font-family: Arial, sans-serif; font-size: 12px; color: var(--gun); opacity: .8; line-height: 1.4; }
+  .about-img-wrap img {
+    width: 100%; max-width: 340px; display: block;
+    border: 4px solid var(--gold); border-radius: 4px;
+    box-shadow: 10px 10px 0 rgba(200,168,67,0.35);
+  }
+  @media(max-width: 900px) { .about-img-wrap img { margin: 0 auto; max-width: 260px; } }
+
+  /* HOW IT WORKS */
+  #how-it-works {
+    background: #091a2d; padding: 100px 24px; text-align: center;
+    border-top: 3px solid var(--gold); border-bottom: 3px solid var(--gold);
+  }
+  #how-it-works .section-eyebrow { color: var(--gold); }
+  #how-it-works h2 { font-size: clamp(26px,4vw,42px); color: var(--white); margin-bottom: 64px; }
+  .steps {
+    max-width: 960px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 48px;
+  }
+  @media(max-width: 700px) { .steps { grid-template-columns: 1fr; gap: 40px; } }
+  .step { position: relative; }
+  .step-num {
+    font-family: Arial, sans-serif; font-size: 64px; font-weight: 900;
+    color: var(--gold); opacity: .15; line-height: 1; margin-bottom: -10px;
+  }
+  .step-icon { font-size: 38px; margin-bottom: 16px; display: block; }
+  .step h3 { font-size: 21px; color: var(--gold); margin-bottom: 14px; }
+  .step p { font-family: Arial, sans-serif; font-size: 14px; color: var(--steel); line-height: 1.75; }
+  .step-connector {
+    position: absolute; top: 52px; right: -28px;
+    color: var(--gold); opacity: .35; font-size: 22px; font-family: Arial, sans-serif;
+  }
+  @media(max-width: 700px) { .step-connector { display: none; } }
+
+  /* WHY VFR */
+  #why-vfr { background: var(--navy); padding: 100px 24px; text-align: center; }
+  #why-vfr .section-eyebrow { color: var(--gold); }
+  #why-vfr h2 { font-size: clamp(26px,4vw,42px); color: var(--white); margin-bottom: 64px; }
+  .cards {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4,1fr); gap: 24px;
+  }
+  @media(max-width: 960px) { .cards { grid-template-columns: repeat(2,1fr); } }
+  @media(max-width: 500px)  { .cards { grid-template-columns: 1fr; } }
+  .card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(200,168,67,0.22);
+    border-top: 3px solid var(--gold); border-radius: 4px; padding: 32px 24px;
+    text-align: left; transition: background .2s, transform .2s;
+  }
+  .card:hover { background: rgba(200,168,67,0.07); transform: translateY(-5px); }
+  .card-icon { font-size: 32px; margin-bottom: 16px; display: block; }
+  .card h3 { font-size: 17px; color: var(--gold); margin-bottom: 12px; line-height: 1.3; }
+  .card p { font-family: Arial, sans-serif; font-size: 14px; color: var(--steel); line-height: 1.75; }
+
+  /* FORM */
+  #get-started { background: var(--dark); padding: 100px 24px 80px; border-top: 3px solid var(--gold); }
+  .form-wrap { max-width: 780px; margin: 0 auto; }
+  .form-intro { text-align: center; margin-bottom: 52px; }
+  .form-intro h2 { font-size: clamp(24px,3.5vw,38px); color: var(--white); margin-bottom: 14px; }
+  .form-intro p { font-family: Arial, sans-serif; font-size: 15px; color: var(--steel); line-height: 1.7; max-width: 560px; margin: 0 auto; }
+  form { display: grid; gap: 20px; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media(max-width: 600px) { .row-2 { grid-template-columns: 1fr; } }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  label {
+    font-family: Arial, sans-serif; font-size: 11px; font-weight: bold;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--gold);
+  }
+  label .req { color: var(--red); }
+  input[type=text], input[type=email], input[type=tel], select, textarea {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(200,168,67,0.35);
+    border-radius: 3px; color: var(--ivory); font-family: Arial, sans-serif;
+    font-size: 15px; padding: 12px 14px; width: 100%; transition: border-color .2s; outline: none;
+  }
+  input::placeholder, textarea::placeholder { color: rgba(242,232,216,0.35); }
+  input:focus, select:focus, textarea:focus { border-color: var(--gold); background: rgba(255,255,255,0.09); }
+  select option { background: var(--navy); color: var(--ivory); }
+  textarea { resize: vertical; min-height: 100px; }
+  .check-group { display: grid; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap: 10px; }
+  .check-item {
+    display: flex; align-items: center; gap: 10px; font-family: Arial, sans-serif;
+    font-size: 14px; color: var(--ivory); cursor: pointer; padding: 8px 12px;
+    border: 1px solid rgba(200,168,67,0.2); border-radius: 3px; transition: background .2s, border-color .2s;
+  }
+  .check-item:hover { background: rgba(200,168,67,0.08); border-color: var(--gold); }
+  .check-item input[type=checkbox] { width: 16px; height: 16px; flex-shrink: 0; accent-color: var(--gold); }
+  .section-label {
+    font-family: Arial, sans-serif; font-size: 12px; font-weight: bold;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--steel);
+    border-bottom: 1px solid rgba(200,168,67,0.2); padding-bottom: 8px; margin-top: 8px;
+  }
+  .submit-btn {
+    background: var(--red); color: var(--white); font-family: Arial, sans-serif;
+    font-size: 16px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase;
+    padding: 18px 32px; border: none; border-radius: 3px; cursor: pointer;
+    width: 100%; margin-top: 12px; transition: background .2s, transform .1s;
+  }
+  .submit-btn:hover { background: #a02535; }
+  .submit-btn:active { transform: scale(.99); }
+  .submit-note { text-align: center; font-family: Arial, sans-serif; font-size: 12px; color: var(--steel); margin-top: 10px; }
+  #status { display: none; text-align: center; padding: 20px; }
+  #status.show { display: block; }
+  .spinner {
+    width: 40px; height: 40px; border: 3px solid rgba(200,168,67,0.3);
+    border-top-color: var(--gold); border-radius: 50%;
+    animation: spin 0.8s linear infinite; margin: 0 auto 16px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* FOOTER */
+  footer { background: var(--dark); border-top: 2px solid rgba(200,168,67,0.25); padding: 52px 24px 32px; text-align: center; }
+  .footer-logo { font-family: Arial, sans-serif; font-weight: 900; font-size: 30px; letter-spacing: 6px; color: var(--gold); margin-bottom: 4px; }
+  .footer-tagline { font-family: Arial, sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--steel); opacity: .7; margin-bottom: 32px; }
+  .footer-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 28px; list-style: none; margin-bottom: 28px; }
+  .footer-nav a { font-family: Arial, sans-serif; font-size: 11px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; color: var(--steel); text-decoration: none; transition: color .2s; }
+  .footer-nav a:hover { color: var(--gold); }
+  .footer-contact { font-family: Arial, sans-serif; font-size: 13px; color: var(--steel); opacity: .65; line-height: 1.9; margin-bottom: 28px; }
+  .footer-contact a { color: var(--gold); text-decoration: none; }
+  .footer-legal { font-family: Arial, sans-serif; font-size: 11px; color: var(--steel); opacity: .35; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#hero" class="nav-logo">VFR<span>Veteran Freedom Relocation</span></a>
+  <button class="nav-toggle" aria-label="Open menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#why-vfr">Why VFR</a></li>
+    <li><a href="#get-started">Get Started</a></li>
+    <li><a href="https://calendly.com/soldwithmorales/free-vfr-discovery-call" target="_blank" rel="noopener" class="nav-cta">Free Discovery Call</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Veteran-Owned &nbsp;·&nbsp; Veteran-Focused</div>
+    <h1>Your Mission<br/><em>After the Mission.</em></h1>
+    <div class="hero-divider"></div>
+    <p class="hero-subhead">Helping U.S. veterans relocate &amp; invest in Mexico without losing a dollar of earned benefits.</p>
+    <p class="hero-tagline">Same Tree &nbsp;·&nbsp; Different Soil</p>
+    <div class="hero-btns">
+      <a href="#get-started" class="btn-primary">&#9658; &nbsp; Get Your Free Handbook</a>
+      <a href="https://calendly.com/soldwithmorales/free-vfr-discovery-call" target="_blank" rel="noopener" class="btn-outline">&#128222; &nbsp; Book a Call with Miguel</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-text">
+      <span class="section-eyebrow">About Miguel Morales</span>
+      <h2>Guided by a Veteran.<br/>Built for Veterans.</h2>
+      <p class="about-bio">Miguel Morales is a 20-year U.S. military veteran who served in both the United States Marine Corps and the U.S. Army, with combat deployments to Iraq and Afghanistan. After two decades of service, Miguel became a dual citizen of the United States and Mexico — and built a real estate career on both sides of the border, earning his license through eXp Realty and achieving AMPI certification for Mexican real estate transactions. Rated 100% Permanent &amp; Total disabled, Miguel knows firsthand what it takes to navigate VA benefits, healthcare, and finances as a veteran making the move. He founded Veteran Freedom Relocation with one mission: help fellow veterans transition to Mexico without leaving a single earned benefit behind. To ensure veterans receive trusted guidance on every step of that journey, Miguel also founded ENDEX Mexico &mdash; a boots-on-ground operation dedicated to guiding veterans through the property search, local expertise, and cross-border process needed to make life in Mexico as seamless as possible.</p>
+      <div class="credentials">
+        <div class="cred-item">
+          <span class="cred-icon"><svg width="28" height="28" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M40,37 Q22,16 1,27 Q13,50 38,45 Z" fill="#C8A843"/><path d="M40,37 Q58,16 79,27 Q67,50 42,45 Z" fill="#C8A843"/><ellipse cx="40" cy="54" rx="11" ry="14" fill="#C8A843"/><circle cx="40" cy="25" r="11" fill="#F2E8D8"/><circle cx="44" cy="23" r="1.8" fill="#1a1a1a"/><path d="M46,27 L56,31 L46,33 Z" fill="#C8A843"/><path d="M33,44 L47,44 L49,57 L40,64 L31,57 Z" fill="#0E2A47"/><rect x="33" y="44" width="14" height="5" fill="#C8A843"/><line x1="19" y1="67" x2="33" y2="53" stroke="#8B1E2D" stroke-width="2.5" stroke-linecap="round"/><polygon points="16,70 13,61 25,64" fill="#8B1E2D"/><line x1="47" y1="53" x2="61" y2="67" stroke="#8B1E2D" stroke-width="2.5" stroke-linecap="round"/><polygon points="64,70 67,61 55,64" fill="#8B1E2D"/><path d="M30,72 Q40,83 50,72 Q44,66 40,70 Q36,66 30,72Z" fill="#C8A843"/></svg></span>
+          <div class="cred-text">
+            <strong>Military Service</strong>
+            <span>SFC USA (Ret.) | USMC Veteran &middot; OIF/OEF Combat Veteran</span>
+          </div>
+        </div>
+        <div class="cred-item">
+          <span class="cred-icon">&#127968;</span>
+          <div class="cred-text">
+            <strong>Real Estate</strong>
+            <span>eXp Realty USA &middot; TREC, NAR &amp; eXp Realty Mexico &middot; AMPI Certified</span>
+          </div>
+        </div>
+        <div class="cred-item">
+          <span class="cred-icon">&#127758;</span>
+          <div class="cred-text">
+            <strong>Dual Citizenship</strong>
+            <span>United States &amp; Mexico &middot; Lives the Mission Daily</span>
+          </div>
+        </div>
+        <div class="cred-item">
+          <span class="cred-icon"><svg width="28" height="28" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="84" height="84" rx="16" fill="#0E2A47"/><rect x="3" y="38" width="84" height="20" fill="#C8BAA0"/><path d="M3,54 L87,54 L87,74 Q87,87 74,87 L16,87 Q3,87 3,74 Z" fill="#8B1E2D"/><rect x="3" y="3" width="84" height="84" rx="16" fill="none" stroke="#F2E8D8" stroke-width="2.5" stroke-dasharray="5,3"/><text x="45" y="30" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="13" fill="#F2E8D8" letter-spacing="0.5">DISABLED</text><polygon points="45,33 48,41 57,41 50,46 53,54 45,49 37,54 40,46 33,41 42,41" fill="#F2E8D8"/><text x="45" y="75" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="13" fill="#F2E8D8" letter-spacing="0.5">VETERAN</text></svg></span>
+          <div class="cred-text">
+            <strong>100% P&amp;T Disabled Veteran</strong>
+            <span>Veteran-to-veteran guidance you can trust</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="about-img-wrap">
+      <img src="Miguel-headshot.jpg" alt="Miguel Morales — Veteran Freedom Relocation"/>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works">
+  <span class="section-eyebrow">The Process</span>
+  <h2>Three Steps to Your New AO</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <span class="step-icon">&#128203;</span>
+      <h3>Get Briefed</h3>
+      <p>Download the free <strong>Veterans Guide to Mexico Relocation &mdash; 2026 Edition</strong>. Everything you need before you move &mdash; benefits, regions, costs, and legal requirements, all in both English and Spanish.</p>
+      <span class="step-connector">&rsaquo;</span>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <span class="step-icon">&#128222;</span>
+      <h3>Book a Discovery Call</h3>
+      <p>15 minutes with Miguel &mdash; no pitch, no pressure. You tell him your situation, goals, and timeline. he offers trusted and sound advice on what&rsquo;s possible and what to watch out for.</p>
+      <span class="step-connector">&rsaquo;</span>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <span class="step-icon">&#127919;</span>
+      <h3>Execute the Mission</h3>
+      <p>Miguel coordinates property searches, cross-border financing, and boots-on-ground support in Mexico from day one &mdash; as well as sound advice on the visa process and common legal issues most expats face.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY VFR -->
+<section id="why-vfr">
+  <span class="section-eyebrow">Why Veterans Choose Mexico</span>
+  <h2>Your Benefits Don&rsquo;t Stop<br/>at the Border.</h2>
+  <div class="cards">
+    <div class="card">
+      <span class="card-icon">&#127482;&#127480;</span>
+      <h3>VA Disability Follows You</h3>
+      <p>Your monthly VA disability compensation deposits directly to your U.S. bank account &mdash; no matter where you live in the world. Your earned income doesn&rsquo;t stop at the border.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">&#127973;</span>
+      <h3>World-Class Healthcare for Pennies</h3>
+      <p>Mexico&rsquo;s private healthcare delivers exceptional quality at 10&ndash;20% of U.S. costs. Many veterans save thousands per year on prescriptions, dental, and procedures.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">&#128181;</span>
+      <h3>Your Dollar Goes Further</h3>
+      <p>A $1,500/month VA check covers a comfortable lifestyle in most Mexican cities. Lower cost of living means more financial freedom and less stress &mdash; every single month.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">&#129309;</span>
+      <h3>Veteran Community Already There</h3>
+      <p>Tens of thousands of U.S. veterans already call Mexico home. Established expat communities and veteran networks are waiting in Lake Chapala, Puerto Vallarta, and beyond.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LEAD CAPTURE FORM -->
+<section id="get-started">
+  <div class="form-wrap">
+    <div class="form-intro">
+      <span class="section-eyebrow">Get Started Today</span>
+      <h2>Begin Your Mission Brief</h2>
+      <p>Fill out your intel below. We&rsquo;ll send you the free handbook instantly and reach out to build your personal relocation plan. One veteran to another &mdash; no pressure, no sales scripts.</p>
+    </div>
+
+    <form id="vfrForm">
+      <div class="section-label">01 &mdash; Contact Information</div>
+      <div class="row-2">
+        <div class="field">
+          <label>Full Name <span class="req">*</span></label>
+          <input type="text" name="name" placeholder="Miguel Morales" required/>
+        </div>
+        <div class="field">
+          <label>Email Address <span class="req">*</span></label>
+          <input type="email" name="email" placeholder="you@email.com" required/>
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label>Phone / WhatsApp <span class="req">*</span></label>
+          <input type="tel" name="phone" placeholder="+1 (555) 000-0000" required/>
+        </div>
+        <div class="field">
+          <label>Best Way to Reach You</label>
+          <select name="contact_pref">
+            <option value="">Select...</option>
+            <option>WhatsApp</option>
+            <option>Phone call</option>
+            <option>Email</option>
+            <option>Text message</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="section-label">02 &mdash; Mission Profile</div>
+      <div class="row-2">
+        <div class="field">
+          <label>What Are You Looking For? <span class="req">*</span></label>
+          <select name="goal" required>
+            <option value="">Select...</option>
+            <option>Buy a home in Mexico</option>
+            <option>Buy an investment property</option>
+            <option>Rent / try it out first</option>
+            <option>Retire in Mexico</option>
+            <option>Just exploring options</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Timeline <span class="req">*</span></label>
+          <select name="timeline" required>
+            <option value="">Select...</option>
+            <option>0&ndash;3 months (urgent)</option>
+            <option>3&ndash;6 months</option>
+            <option>6&ndash;12 months</option>
+            <option>1&ndash;2 years</option>
+            <option>Just researching for now</option>
+          </select>
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label>Price Range</label>
+          <select name="price_range">
+            <option value="">Select...</option>
+            <option>Under $100,000 USD</option>
+            <option>$100,000 &ndash; $200,000 USD</option>
+            <option>$200,000 &ndash; $350,000 USD</option>
+            <option>$350,000 &ndash; $500,000 USD</option>
+            <option>$500,000+ USD</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Target Region in Mexico</label>
+          <select name="region">
+            <option value="">Select...</option>
+            <option>Puerto Vallarta / Riviera Nayarit</option>
+            <option>Lake Chapala / Ajijic</option>
+            <option>Los Cabos</option>
+            <option>Canc&uacute;n / Riviera Maya</option>
+            <option>San Miguel de Allende</option>
+            <option>Mexico City</option>
+            <option>Not sure &mdash; open to recommendations</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="section-label">03 &mdash; Financial Intel</div>
+      <div class="row-2">
+        <div class="field">
+          <label>Financing Status</label>
+          <select name="financing">
+            <option value="">Select...</option>
+            <option>Cash buyer</option>
+            <option>Pre-qualified for a loan</option>
+            <option>Need help qualifying (MoXi / cross-border)</option>
+            <option>Need to sell my US property first</option>
+            <option>VA loan (US property)</option>
+            <option>Need guidance &mdash; not sure</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>VA Disability Status</label>
+          <select name="va_status">
+            <option value="">Select...</option>
+            <option>Yes &mdash; 100% P&amp;T</option>
+            <option>Yes &mdash; other rating</option>
+            <option>Military retirement (no disability)</option>
+            <option>No VA benefits</option>
+            <option>Prefer not to say</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Do You Have a Property to Sell in the US?</label>
+        <select name="property_to_sell">
+          <option value="">Select...</option>
+          <option>Yes &mdash; I own my home</option>
+          <option>Yes &mdash; I rent and need to break my lease</option>
+          <option>No &mdash; I&rsquo;m already a renter</option>
+          <option>Not sure</option>
+        </select>
+      </div>
+
+      <div class="section-label">04 &mdash; What Do You Want to Know More About?</div>
+      <div class="check-group">
+        <label class="check-item"><input type="checkbox" name="info" value="VA benefits abroad"/> VA benefits abroad</label>
+        <label class="check-item"><input type="checkbox" name="info" value="Cost of living"/> Cost of living</label>
+        <label class="check-item"><input type="checkbox" name="info" value="Visa & immigration"/> Visa &amp; immigration</label>
+        <label class="check-item"><input type="checkbox" name="info" value="Buying process"/> Property buying process</label>
+        <label class="check-item"><input type="checkbox" name="info" value="Medical care"/> Medical care in Mexico</label>
+        <label class="check-item"><input type="checkbox" name="info" value="Cross-border financing"/> Cross-border financing</label>
+        <label class="check-item"><input type="checkbox" name="info" value="Property management"/> Property management</label>
+        <label class="check-item"><input type="checkbox" name="info" value="Specific regions"/> Specific regions / AOs</label>
+        <label class="check-item"><input type="checkbox" name="info" value="School & family"/> Schools &amp; family life</label>
+        <label class="check-item"><input type="checkbox" name="info" value="Safety & security"/> Safety &amp; security</label>
+      </div>
+
+      <div class="field">
+        <label>Anything Else You Want Us to Know?</label>
+        <textarea name="notes" placeholder="Tell us about your situation, your family, your goals &mdash; the more we know, the better we can help."></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">&#9658; &nbsp; Send My Free Handbook</button>
+      <p class="submit-note">No spam. No sales calls. Just one veteran helping another find freedom.</p>
+    </form>
+    <div id="status"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">VFR</div>
+  <div class="footer-tagline">Same Tree. Different Soil.</div>
+  <ul class="footer-nav">
+    <li><a href="#about">About</a></li>
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#why-vfr">Why VFR</a></li>
+    <li><a href="#get-started">Get Started</a></li>
+    <li><a href="https://calendly.com/soldwithmorales/free-vfr-discovery-call" target="_blank" rel="noopener">Book a Call</a></li>
+  </ul>
+  <div class="footer-contact">
+    eXp Realty USA &amp; Mexico &nbsp;&middot;&nbsp; AMPI Certified<br/>
+    TREC #838909 &nbsp;&middot;&nbsp; NAR Member &nbsp;&middot;&nbsp; AMPI Certified<br/>
+    <a href="mailto:miguel@operationvfr.com">miguel@operationvfr.com</a>
+  </div>
+  <div class="footer-legal">&copy; 2026 Veteran Freedom Relocation &nbsp;&middot;&nbsp; Honoring Service. Building New Tomorrows.</div>
+</footer>
+
+<script>
+document.querySelectorAll('.nav-links a').forEach(function(link) {
+  link.addEventListener('click', function() {
+    document.querySelector('.nav-links').classList.remove('open');
+  });
+});
+
+document.getElementById('vfrForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  var form = e.target;
+  var btn = form.querySelector('.submit-btn');
+  var statusEl = document.getElementById('status');
+
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+  statusEl.innerHTML = '<div class="spinner"></div>';
+  statusEl.classList.add('show');
+
+  var fd = new FormData(form);
+  var infoChecked = Array.from(form.querySelectorAll('input[name=info]:checked')).map(function(c){ return c.value; });
+
+  var notes = [
+    'Goal: '               + (fd.get('goal')            || '-'),
+    'Timeline: '           + (fd.get('timeline')         || '-'),
+    'Price Range: '        + (fd.get('price_range')      || '-'),
+    'Region: '             + (fd.get('region')            || '-'),
+    'Financing: '          + (fd.get('financing')         || '-'),
+    'VA Status: '          + (fd.get('va_status')         || '-'),
+    'Property to sell: '   + (fd.get('property_to_sell') || '-'),
+    'Contact preference: ' + (fd.get('contact_pref')      || '-'),
+    'Info requested: '     + (infoChecked.join(', ')      || '-'),
+    fd.get('notes') ? 'Notes: ' + fd.get('notes') : ''
+  ].filter(Boolean).join('\n');
+
+  var goalVal = (fd.get('goal') || '').toLowerCase();
+  var dealType = ['buyer'];
+  if (goalVal.indexOf('rent')   > -1) dealType = ['renter'];
+  if (goalVal.indexOf('invest') > -1) dealType = ['buyer','investor'];
+
+  var fullName  = (fd.get('name') || '').trim();
+  var nameParts = fullName.split(/\s+/);
+  var firstName = nameParts[0] || '';
+  var lastName  = nameParts.slice(1).join(' ') || '';
+
+  var payload = {
+    first_name:   firstName,
+    last_name:    lastName,
+    email:        fd.get('email'),
+    cell_phone_1: (fd.get('phone') || '').replace(/\D/g, ''),
+    source:       'VFR Landing Page',
+    deal_type:    dealType,
+    notes:        notes,
+    tags:         ['VFR Lead', 'Landing Page', fd.get('timeline') || '', fd.get('region') || ''].filter(Boolean)
+  };
+
+  try {
+    var resp = await fetch('/api/submit-lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (resp.ok || resp.status === 200 || resp.status === 201) {
+      window.location.href = 'thank-you.html';
+    } else {
+      throw new Error('API ' + resp.status);
+    }
+  } catch(err) {
+    console.warn('BoldTrail note:', err);
+    window.location.href = 'thank-you.html';
+  }
+});
+</script>
+</body>
+</html>

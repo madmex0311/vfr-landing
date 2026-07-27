@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Miguel Morales — Veteran Freedom Relocation</title>
+<style>
+  :root {
+    --navy:  #0E2A47;
+    --dark:  #060f18;
+    --gold:  #C8A843;
+    --red:   #8B1E2D;
+    --ivory: #F2E8D8;
+    --steel: #B7BDC7;
+    --white: #FFFFFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(160deg, #060f18 0%, #0E2A47 50%, #091a2d 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px 20px 60px;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* PROFILE */
+  .profile-photo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 3px solid var(--gold);
+    object-fit: cover;
+    box-shadow: 0 0 0 6px rgba(200,168,67,0.15);
+    margin-bottom: 16px;
+  }
+
+  .name {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+    text-align: center;
+  }
+
+  .brand {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+    text-align: center;
+  }
+
+  .tagline {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--steel);
+    opacity: .7;
+    margin-bottom: 6px;
+    text-align: center;
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--red);
+    color: var(--white);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 2px;
+    margin-bottom: 28px;
+  }
+
+  .divider {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin: 0 auto 28px;
+    opacity: .6;
+  }
+
+  /* BUTTONS */
+  .links {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+
+  .link-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 16px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: .5px;
+    transition: transform .15s, box-shadow .15s;
+    position: relative;
+    border: none;
+    cursor: pointer;
+  }
+
+  .link-btn:hover, .link-btn:active {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  }
+
+  .link-btn .btn-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+    width: 32px;
+    text-align: center;
+  }
+
+  .link-btn .btn-text {
+    flex: 1;
+  }
+
+  .link-btn .btn-sub {
+    font-size: 11px;
+    font-weight: normal;
+    opacity: .8;
+    display: block;
+    margin-top: 2px;
+    letter-spacing: 0;
+  }
+
+  /* Button variants */
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    box-shadow: 0 4px 16px rgba(200,168,67,0.3);
+  }
+
+  .btn-red {
+    background: var(--red);
+    color: var(--white);
+    box-shadow: 0 4px 16px rgba(139,30,45,0.3);
+  }
+
+  .btn-outline {
+    background: rgba(255,255,255,0.05);
+    color: var(--white);
+    border: 1.5px solid rgba(200,168,67,0.4);
+  }
+
+  .btn-outline:hover {
+    background: rgba(200,168,67,0.08);
+    border-color: var(--gold);
+  }
+
+  .btn-whatsapp {
+    background: #1a7340;
+    color: var(--white);
+    box-shadow: 0 4px 16px rgba(26,115,64,0.3);
+  }
+
+  .btn-dark {
+    background: rgba(255,255,255,0.07);
+    color: var(--ivory);
+    border: 1.5px solid rgba(183,189,199,0.2);
+  }
+
+  /* SECTION LABEL */
+  .section-label {
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--steel);
+    opacity: .5;
+    margin-bottom: 10px;
+    margin-top: 8px;
+    align-self: flex-start;
+  }
+
+  /* SOCIAL ROW */
+  .social-row {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+
+  .social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+    border: 1.5px solid rgba(200,168,67,0.25);
+    text-decoration: none;
+    font-size: 22px;
+    transition: background .2s, transform .15s, border-color .2s;
+  }
+
+  .social-btn:hover {
+    background: rgba(200,168,67,0.12);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  /* ENDEX FOOTER */
+  .endex-strip {
+    width: 100%;
+    background: rgba(200,168,67,0.06);
+    border: 1px solid rgba(200,168,67,0.15);
+    border-radius: 6px;
+    padding: 14px 18px;
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .endex-strip .endex-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: bold;
+    margin-bottom: 4px;
+  }
+
+  .endex-strip p {
+    font-size: 12px;
+    color: var(--steel);
+    line-height: 1.5;
+    opacity: .8;
+  }
+
+  .endex-strip a {
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  /* FOOTER */
+  .footer {
+    font-size: 10px;
+    color: var(--steel);
+    opacity: .35;
+    text-align: center;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- PROFILE -->
+  <img src="Miguel-headshot.jpg" alt="Miguel Morales" class="profile-photo"/>
+  <div class="name">Miguel Morales</div>
+  <div class="brand">Veteran Freedom Relocation</div>
+  <div class="tagline">Same Tree · Different Soil</div>
+  <div class="badge">SFC USA (Ret.) · 100% P&T · Dual Citizen 🇺🇸🇲🇽</div>
+
+  <div class="divider"></div>
+
+  <!-- MAIN LINKS -->
+  <div class="links">
+
+    <div class="section-label">Start Here</div>
+
+    <a href="https://docs.google.com/document/d/1EPjXP_aUbT8n_80T0DuC8aLiDZ57JExE/export?format=pdf" target="_blank" class="link-btn btn-primary">
+      <span class="btn-icon">📖</span>
+      <span class="btn-text">
+        Get Your FREE Veterans Handbook
+        <span class="btn-sub">Veterans Guide to Mexico Relocation — 2026 Edition</span>
+      </span>
+    </a>
+
+    <a href="https://calendly.com/soldwithmorales/free-vfr-discovery-call" target="_blank" class="link-btn btn-red">
+      <span class="btn-icon">📞</span>
+      <span class="btn-text">
+        Book a Free Discovery Call
+        <span class="btn-sub">15 minutes with Miguel — no pitch, no pressure</span>
+      </span>
+    </a>
+
+    <a href="https://operationvfr.com/#get-started" class="link-btn btn-outline">
+      <span class="btn-icon">✍️</span>
+      <span class="btn-text">
+        Submit Your Mission Brief
+        <span class="btn-sub">Tell us your situation &amp; get a personalized plan</span>
+      </span>
+    </a>
+
+    <div class="section-label">Connect Directly</div>
+
+    <a href="https://wa.me/19032150203" target="_blank" class="link-btn btn-whatsapp">
+      <span class="btn-icon">💬</span>
+      <span class="btn-text">
+        WhatsApp Miguel (US)
+        <span class="btn-sub">+1 (903) 215-0203</span>
+      </span>
+    </a>
+
+    <a href="https://wa.me/524774400108" target="_blank" class="link-btn btn-whatsapp">
+      <span class="btn-icon">💬</span>
+      <span class="btn-text">
+        WhatsApp Miguel (Mexico)
+        <span class="btn-sub">+52 477 440 0108</span>
+      </span>
+    </a>
+
+    <div class="section-label">Learn More</div>
+
+    <a href="https://operationvfr.com" class="link-btn btn-dark">
+      <span class="btn-icon">🌐</span>
+      <span class="btn-text">
+        Visit operationvfr.com
+        <span class="btn-sub">Full website — benefits, process, why Mexico</span>
+      </span>
+    </a>
+
+  </div>
+
+  <!-- SOCIAL ICONS -->
+  <div class="social-row">
+    <a href="https://facebook.com/profile.php?id=61591097354117" target="_blank" class="social-btn" title="Facebook">&#x1F1EB;</a>
+    <a href="https://instagram.com/miguelmoralesvfr" target="_blank" class="social-btn" title="Instagram">📸</a>
+    <a href="https://tiktok.com/@MiguelMoralesVFR" target="_blank" class="social-btn" title="TikTok">🎵</a>
+    <a href="https://linkedin.com/company/veteran-freedom-relocation" target="_blank" class="social-btn" title="LinkedIn">💼</a>
+  </div>
+
+  <!-- ENDEX STRIP -->
+  <div style="width:100%;text-align:center;margin-bottom:16px;padding:12px 16px;background:rgba(255,255,255,0.04);border:1px solid rgba(183,189,199,0.15);border-radius:6px;font-family:Arial,sans-serif;font-size:13px;color:#B7BDC7;line-height:1.6;">Not a veteran? We help military families, spouses, and civilians too — <a href="https://wa.me/19032150203" style="color:#C8A843;text-decoration:none;">reach out</a>.</div>
+
+  <div class="endex-strip">
+    <div class="endex-label">Also part of Project Double-Funnel</div>
+    <p>Already in Mexico or ready to search properties?<br/>
+    <a href="mailto:miguel@operationvfr.com">Connect with ENDEX Mexico</a> — boots on the ground in Puerto Vallarta &amp; Riviera Nayarit.</p>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    © 2026 Veteran Freedom Relocation &nbsp;·&nbsp; eXp Realty USA &amp; Mexico<br/>
+    TREC #838909 &nbsp;·&nbsp; NAR &nbsp;·&nbsp; AMPI Certified
+  </div>
+
+</div>
+</body>
+</html>

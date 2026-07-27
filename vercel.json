@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "name": "vfr-landing",
+  "functions": {
+    "api/submit-lead.js": {
+      "memory": 256,
+      "maxDuration": 10
+    }
+  },
+  "routes": [
+    { "src": "/api/(.*)", "dest": "/api/$1" }
+  ]
+}
